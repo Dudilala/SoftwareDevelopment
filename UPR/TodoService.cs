@@ -1,32 +1,33 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+
 
 namespace UPR
 {
     internal class TodoService
     {
 
-        private readonly List<Tasks> tasks = new List<Tasks>();
-        private static int nextId = 1;
-
-        public List<Tasks> GetAll()
+        private readonly TodoStorage storage;
+        public TodoService(TodoStorage storage)
         {
-            return tasks;
+            this.storage = storage; 
+        }
+
+        public  IReadOnlyList<TodoItem> GetAll()
+        {
+            return storage.Todos;
         }
 
         public void Add(string title, string description, DateTime dueDate)
         {
-            Tasks todoItem = new Tasks(nextId, title, description, dueDate);
-            tasks.Add(todoItem);
-            nextId++;
+            TodoItem todoItem = new TodoItem(storage.NextId, title, description, dueDate);
+            storage.Todos.Add(todoItem);
+            storage.NextId++;
         }
 
-        public Tasks FindById(int id)
+        public TodoItem FindById(int id)
         {
-            foreach (Tasks todoItem in tasks)
+            foreach (TodoItem todoItem in storage.Todos)
             {
                 if (todoItem.Id == id)
                 {
@@ -41,7 +42,7 @@ namespace UPR
         public void Complete(int id)
         {
 
-            Tasks completedTask = FindById(id);
+            TodoItem completedTask = FindById(id);
             if (completedTask == null)
             {
                 throw new ArgumentException("Задачата не съществува");
@@ -50,12 +51,12 @@ namespace UPR
         }
         public void Delete(int id)
         {
-            Tasks deleteTask = FindById(id);
+            TodoItem deleteTask = FindById(id);
             if (deleteTask == null)
             {
                 throw new ArgumentException("Задачата не съществува");
             }
-            tasks.Remove(deleteTask);
+            storage.Todos.Remove(deleteTask);
         }
 
     }
