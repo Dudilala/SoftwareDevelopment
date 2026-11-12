@@ -4,17 +4,19 @@ using System.ComponentModel;
 using System.Linq;
 using System.Net.Http.Headers;
 using System.Text;
+using System.Text.Json.Serialization;
 using System.Threading.Tasks;
 
 namespace UPR
 {
-    internal class Tasks
+    internal class TodoItem
     {
 
         private string title;
         private DateTime dueDate;
         private bool isCompleted;
 
+        [JsonInclude]
         public int Id { get; private set; }
         public string Title
         {
@@ -45,6 +47,7 @@ namespace UPR
                 dueDate = value;
             }
         }
+        [JsonInclude]
         public bool IsCompleted
         {
             get
@@ -57,7 +60,7 @@ namespace UPR
             }
         }
 
-        public Tasks(int id, string title, string description, DateTime dueDate)
+        public TodoItem(int id, string title, string description, DateTime dueDate)
         {
             if (id <= 0)
                 throw new ArgumentOutOfRangeException(nameof(id), "Id трябва да е положително число");
@@ -69,7 +72,10 @@ namespace UPR
             IsCompleted = false;
 
         }
+        public TodoItem ()
+        {
 
+        }
         public void Completed()
         {
             if (IsCompleted)

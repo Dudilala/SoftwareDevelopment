@@ -14,8 +14,8 @@ namespace UPR
        
         static void Main(string[] args)
         {
-            TodoStorage storage = new TodoStorage();
-            TodoService service = new TodoService(storage);
+            FileStorage fileStorage = new FileStorage("todos.json");
+            TodoService service = new TodoService(fileStorage);
 
            
 
