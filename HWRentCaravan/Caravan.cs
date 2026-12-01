@@ -1,0 +1,30 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace HWRentCaravan
+{
+    internal class Caravan
+    {
+        public int Id { get; set; }
+        public string Model { get; set; }
+        public int MinGuests { get; set; }
+        public int MaxGuests { get; set; }
+        public bool IsAvailable { get; set; }   
+
+        public Caravan(int id, string model, int minGuests, int maxGuests, bool isAvailable)
+        {
+            Id = id;
+            Model = model;
+            MinGuests = minGuests;
+            MaxGuests = maxGuests;
+            IsAvailable = isAvailable;
+        }
+
+
+
+
+    }
+}
