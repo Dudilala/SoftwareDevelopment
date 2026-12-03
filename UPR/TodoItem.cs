@@ -72,6 +72,7 @@ namespace UPR
             IsCompleted = false;
 
         }
+        [JsonConstructor]
         public TodoItem ()
         {
 
