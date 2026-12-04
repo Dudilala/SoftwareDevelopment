@@ -28,6 +28,24 @@ namespace HWRentCaravan
             Console.WriteLine($"Caravan ID: {Id} - Model: {Model} - Min Guests: {MinGuests} - Max Guests: {MaxGuests} - Is Available: {IsAvailable}");
         }
 
+        public bool CanAccommodate(int guests)
+        {
+            if (guests >= MinGuests && guests <= MaxGuests)
+            {
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }
+
+
+
+
+
+
+
 
     }
 }
