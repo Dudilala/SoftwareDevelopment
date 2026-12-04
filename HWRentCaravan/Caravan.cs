@@ -40,9 +40,20 @@ namespace HWRentCaravan
             }
         }
 
+        public bool Reserve()
+        {
+            if (IsAvailable == true)
+            {
+                IsAvailable = false;
+                return true;
+            }
+            else
+            {
+                return false;
 
+            }
 
-
+        }
 
 
 

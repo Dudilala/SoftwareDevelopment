@@ -17,38 +17,36 @@
 
             if (caravan1.CanAccommodate(2))
             {
-                Console.WriteLine("Caravan1 can accommodate 2 guests.");
+                Console.WriteLine("true");
             }
             else
             {
-                Console.WriteLine("Caravan1 cannot accommodate 2 guests.");
+                Console.WriteLine("false");
             }
             if (caravan1.CanAccommodate(5))
             {
-                Console.WriteLine("Caravan1 can accommodate 5 guests.");
+                Console.WriteLine("true");
             }
             else
             {
-                Console.WriteLine("Caravan1 cannot accommodate 5 guests.");
+                Console.WriteLine("false");
             }
             if (caravan1.CanAccommodate(1))
             {
-                Console.WriteLine("Caravan1 can accommodate 1 guest.");
+                Console.WriteLine("true");
             }
             else
             {
-                Console.WriteLine("Caravan1 cannot accommodate 1 guest.");
+                Console.WriteLine("false");
             }
             if (caravan2.CanAccommodate(3))
             {
-                Console.WriteLine("Caravan2 can accommodate 3 guests.");
+                Console.WriteLine("true");
             }
             else
             {
-                Console.WriteLine("Caravan2 cannot accommodate 3 guests.");
+                Console.WriteLine("false");
             }
-
-
 
         }
     }
