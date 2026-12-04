@@ -10,10 +10,6 @@
            caravan1.PrintInfo();
            caravan2.PrintInfo();
 
-            //caravan1.CanAccommodate(2);
-            //caravan1.CanAccommodate(5);
-            //caravan1.CanAccommodate(1);
-            //caravan2.CanAccommodate(3);
 
             if (caravan1.CanAccommodate(2))
             {
@@ -47,6 +43,12 @@
             {
                 Console.WriteLine("false");
             }
+
+
+
+
+
+
 
         }
     }
