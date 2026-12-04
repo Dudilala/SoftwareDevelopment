@@ -23,7 +23,10 @@ namespace HWRentCaravan
             IsAvailable = isAvailable;
         }
 
-
+        public void PrintInfo()
+        {
+            Console.WriteLine($"Caravan ID: {Id} - Model: {Model} - Min Guests: {MinGuests} - Max Guests: {MaxGuests} - Is Available: {IsAvailable}");
+        }
 
 
     }
