@@ -45,11 +45,22 @@
             }
 
 
+            bool reservation1 = caravan1.Reserve();
+            Console.WriteLine($"Reservation successful: {reservation1}");
+            caravan1.PrintInfo();
+            caravan2 .PrintInfo();
 
+            bool reservation2 = caravan1.Reserve();
+            Console.WriteLine($"Reservation successful: {reservation2}");
+            caravan1.PrintInfo();
+            caravan2.PrintInfo();
 
+            caravan1.Release();
+            Console.WriteLine($"Release successful: {caravan1.IsAvailable}");
+            caravan1.PrintInfo();
+            caravan2.PrintInfo();
 
-
-
+           
         }
     }
 }

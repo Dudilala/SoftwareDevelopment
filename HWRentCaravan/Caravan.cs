@@ -52,10 +52,12 @@ namespace HWRentCaravan
                 return false;
 
             }
-
         }
 
-
+        public void Release()
+        {
+           IsAvailable = true;
+        }
 
 
     }
