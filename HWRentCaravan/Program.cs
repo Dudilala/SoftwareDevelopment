@@ -163,6 +163,22 @@ namespace HWRentCaravan
 
 
 
+                //filtrirane bez promqna na obektite
+                Console.WriteLine("free caravans");
+                List<Caravan> availableCaravans = GetAvailableCaravans(caravans);
+
+                if (availableCaravans.Count == 0)
+                {
+                    Console.WriteLine("no empty caravans");
+                }
+                else
+                {
+                    foreach (Caravan caravan in availableCaravans)
+                    {
+                        caravan.PrintInfo();
+                    }
+                }
+
             }
 
             static Caravan? FindById(List<Caravan> caravans, int id)
@@ -177,6 +193,26 @@ namespace HWRentCaravan
                 return null;
 
             }
+
+            static List<Caravan> GetAvailableCaravans(List<Caravan> caravans)
+            {
+                List<Caravan> available = new List<Caravan>();
+
+                foreach (Caravan caravan in caravans)
+                {
+                    if (caravan.IsAvailable == true)
+                    {
+                        available.Add(caravan);
+                    }
+                }
+
+                return available;
+            }
+
+
+
+
+
         }
     }
 }
