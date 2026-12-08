@@ -105,6 +105,7 @@ namespace HWRentCaravan
                                     Console.WriteLine("caravan is already reserved");
                                     Console.ResetColor();
                                 }
+                                found.PrintInfo();
                             }
                             else
                             {
