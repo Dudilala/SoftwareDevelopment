@@ -25,105 +25,118 @@ namespace HWRentCaravan
                 caravan.PrintInfo();
             }
 
-            Console.ForegroundColor = ConsoleColor.Magenta;
-            Console.Write("Enter the id of the caravan u want: ");
-            Console.ResetColor();
-
-            string? inputId = Console.ReadLine();
-            int id;
-            bool isId = int.TryParse(inputId, out id);
-
-            if (isId == false)
+            while (true)
             {
-                Console.ForegroundColor = ConsoleColor.Cyan;
-                Console.WriteLine("invalid format");
+                Console.ForegroundColor = ConsoleColor.Magenta;
+                Console.Write("Enter the id of the caravan u want: ");
                 Console.ResetColor();
-            }
-            else if (id <= 0)
-            {
-                Console.ForegroundColor = ConsoleColor.Cyan;
-                Console.WriteLine("it has to be positive");
-                Console.ResetColor();
-            }
-            else
-            {
-                Caravan? found = FindById(caravans, id);
 
-                if (found == null)
+
+                string? inputId = Console.ReadLine();
+                int id;
+                bool isId = int.TryParse(inputId, out id);
+
+                if (isId == false)
                 {
                     Console.ForegroundColor = ConsoleColor.Cyan;
-                    Console.WriteLine("there is no caravan like that with that id");
+                    Console.WriteLine("invalid format");
+                    Console.ResetColor();
+                }
+                else if (id <= 0)
+                {
+                    Console.ForegroundColor = ConsoleColor.Cyan;
+                    Console.WriteLine("it has to be positive");
                     Console.ResetColor();
                 }
                 else
                 {
-                    Console.ForegroundColor = ConsoleColor.Yellow;
-                    Console.WriteLine("found it yay :D");
-                    Console.ResetColor();
-                    found.PrintInfo();
+                    Caravan? found = FindById(caravans, id);
 
-                    Console.ForegroundColor = ConsoleColor.Magenta;
-                    Console.Write("enter num of guests: ");
-                    Console.ResetColor();
-                    string? guestsInput = Console.ReadLine();
-                    int guests;
-                    bool isGuests = int.TryParse(guestsInput, out guests);
 
-                    if (isGuests == false)
+                    if (found == null)
                     {
                         Console.ForegroundColor = ConsoleColor.Cyan;
-                        Console.WriteLine("invalid format");
-                        Console.ResetColor();
-                    }
-                    else if (guests <= 0)
-                    {
-                        Console.ForegroundColor = ConsoleColor.Cyan;
-                        Console.WriteLine("only positive num");
+                        Console.WriteLine("there is no caravan like that with that id");
                         Console.ResetColor();
                     }
                     else
                     {
-                        bool canFit = found.CanAccommodate(guests);
                         Console.ForegroundColor = ConsoleColor.Yellow;
-                        Console.WriteLine($"can accommodate {guests} guests... {canFit}");
+                        Console.WriteLine("found it yay :D");
                         Console.ResetColor();
-                        if (canFit)
+                        found.PrintInfo();
+
+                        Console.ForegroundColor = ConsoleColor.Magenta;
+                        Console.Write("enter num of guests: ");
+                        Console.ResetColor();
+                        string? guestsInput = Console.ReadLine();
+                        int guests;
+                        bool isGuests = int.TryParse(guestsInput, out guests);
+
+                        if (isGuests == false)
                         {
-                            bool reserved = found.Reserve();
-                            Console.ForegroundColor = ConsoleColor.Yellow;
-                            Console.WriteLine($"reservation successful :D");
+                            Console.ForegroundColor = ConsoleColor.Cyan;
+                            Console.WriteLine("invalid format");
                             Console.ResetColor();
-                            found.PrintInfo();
+                        }
+                        else if (guests <= 0)
+                        {
+                            Console.ForegroundColor = ConsoleColor.Cyan;
+                            Console.WriteLine("only positive num");
+                            Console.ResetColor();
                         }
                         else
                         {
-                            Console.ForegroundColor = ConsoleColor.Cyan;
-                            Console.WriteLine("doesnt fit so u cant reserve it :(");
+                            bool canFit = found.CanAccommodate(guests);
+                            Console.ForegroundColor = ConsoleColor.Yellow;
+                            Console.WriteLine($"can accommodate {guests} guests... {canFit}");
                             Console.ResetColor();
+                            if (canFit)
+                            {
+
+                                bool reserved = found.Reserve();
+                                if (reserved)
+                                {
+                                    Console.ForegroundColor = ConsoleColor.Yellow;
+                                    Console.WriteLine("reservation successful :D");
+                                    Console.ResetColor();
+                                }
+                                else
+                                {
+                                    Console.ForegroundColor = ConsoleColor.Cyan;
+                                    Console.WriteLine("caravan is already reserved");
+                                    Console.ResetColor();
+                                }
+                            }
+                            else
+                            {
+                                Console.ForegroundColor = ConsoleColor.Cyan;
+                                Console.WriteLine("doesnt fit so u cant reserve it :(");
+                                Console.ResetColor();
+                            }
                         }
                     }
                 }
-            }
 
-            Console.ForegroundColor = ConsoleColor.Magenta;
-            Console.WriteLine("\n===available caravans===");
-            Console.ResetColor();
-            List<Caravan> available = GetAvailableCaravans(caravans);
-
-            if (available.Count == 0)
-            {
-                Console.ForegroundColor = ConsoleColor.Cyan;
-                Console.WriteLine("no available caravans :(");
+                Console.ForegroundColor = ConsoleColor.Magenta;
+                Console.WriteLine("\n===available caravans===");
                 Console.ResetColor();
-            }
-            else
-            {
-                foreach (Caravan caravan in available)
+                List<Caravan> available = GetAvailableCaravans(caravans);
+
+                if (available.Count == 0)
                 {
-                    caravan.PrintInfo();
+                    Console.ForegroundColor = ConsoleColor.Cyan;
+                    Console.WriteLine("no available caravans :(");
+                    Console.ResetColor();
+                }
+                else
+                {
+                    foreach (Caravan caravan in available)
+                    {
+                        caravan.PrintInfo();
+                    }
                 }
             }
-        
             static Caravan? FindById(List<Caravan> caravans, int id)
             {
                 foreach (Caravan caravan in caravans)
