@@ -52,13 +52,13 @@ namespace HWRentCaravan
                 if (found == null)
                 {
                     Console.ForegroundColor = ConsoleColor.Cyan;
-                    Console.WriteLine("no caravan like that");
+                    Console.WriteLine("there is no caravan like that with that id");
                     Console.ResetColor();
                 }
                 else
                 {
                     Console.ForegroundColor = ConsoleColor.Yellow;
-                    Console.WriteLine("found it:");
+                    Console.WriteLine("found it yay :D");
                     Console.ResetColor();
                     found.PrintInfo();
 
@@ -85,20 +85,20 @@ namespace HWRentCaravan
                     {
                         bool canFit = found.CanAccommodate(guests);
                         Console.ForegroundColor = ConsoleColor.Yellow;
-                        Console.WriteLine($"can accommodate {guests} guests: {canFit}");
+                        Console.WriteLine($"can accommodate {guests} guests... {canFit}");
                         Console.ResetColor();
                         if (canFit)
                         {
                             bool reserved = found.Reserve();
                             Console.ForegroundColor = ConsoleColor.Yellow;
-                            Console.WriteLine($"reservation successful: {reserved}");
+                            Console.WriteLine($"reservation successful :D");
                             Console.ResetColor();
                             found.PrintInfo();
                         }
                         else
                         {
                             Console.ForegroundColor = ConsoleColor.Cyan;
-                            Console.WriteLine("not fiting cant reserve");
+                            Console.WriteLine("doesnt fit so u cant reserve it :(");
                             Console.ResetColor();
                         }
                     }
@@ -113,7 +113,7 @@ namespace HWRentCaravan
             if (available.Count == 0)
             {
                 Console.ForegroundColor = ConsoleColor.Cyan;
-                Console.WriteLine("no available caravans");
+                Console.WriteLine("no available caravans :(");
                 Console.ResetColor();
             }
             else
