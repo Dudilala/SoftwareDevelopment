@@ -7,9 +7,7 @@ namespace HWRentCaravan
     {
         static void Main(string[] args)
         {
-            Console.OutputEncoding = Encoding.UTF8;
-            Console.InputEncoding = Encoding.UTF8;
-
+           
             Caravan caravan1 = new Caravan(1, "Family", 2, 5, true);
             Caravan caravan2 = new Caravan(2, "Mini", 1, 2, true);
             Caravan caravan3 = new Caravan(3, "Van", 4, 6, true);
