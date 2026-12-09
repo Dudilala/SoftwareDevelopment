@@ -59,6 +59,32 @@ namespace HWRentCaravan
            IsAvailable = true;
         }
 
+        public static bool IsValidGuestsRange(int min, int max)
+        {
+            if (min > 0 && max >= min)
+            {
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }
 
+        public bool ChangeGuestsRange(int newMin, int newMax)
+        {
+            bool isValid = IsValidGuestsRange(newMin, newMax);
+
+            if (isValid == false)
+            {
+                return false;
+            }
+            else
+            {
+                MinGuests = newMin;
+                MaxGuests = newMax;
+                return true;
+            }
+        }
     }
 }

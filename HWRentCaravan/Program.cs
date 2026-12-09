@@ -14,6 +14,12 @@ namespace HWRentCaravan
 
             List<Caravan> caravans = new List<Caravan> { caravan1, caravan2, caravan3 };
 
+            bool rangeChanged = caravan1.ChangeGuestsRange(3, 6);
+            Console.ForegroundColor = ConsoleColor.Green;
+            Console.WriteLine($"ChangeGuestsRange(3, 6) for caravan1: {rangeChanged}");
+            Console.ResetColor();
+            caravan1.PrintInfo();
+
             Console.ForegroundColor = ConsoleColor.Magenta;
             Console.WriteLine("---All the caravans---");
             Console.ResetColor();
