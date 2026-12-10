@@ -7,6 +7,13 @@ namespace TodoManager.Test
     [TestFixture]
     internal class TodoManagerTest
     {
+        private TodoItem todo;
+
+        [SetUp]
+        public void SetUp()
+        {
+            todo = new TodoItem(1, "Учебна практика", "", DateTime.Today);
+        }
 
         [TestCase(-1, true, true)]
         [TestCase(-1, false, false)]
@@ -14,6 +21,7 @@ namespace TodoManager.Test
         [TestCase(1, true, true)]
         [TestCase(0, false, false)]
         [TestCase(0, true, true)]
+
         public void Deserialize_WithDifferentDueDates_PreservesCompletionStatus(
             int dayFromToday,
             bool savedStatus,
@@ -58,10 +66,39 @@ namespace TodoManager.Test
             Assert.Throws<ArgumentException>(() => todo.Title= title);
         }
 
+        [TestCase(-1)]
+        [TestCase(0)]
+        [TestCase(-10)]
+
+        public void Id_WhenInvalid_ThrowArgumentOutOfRangeExeption(int id)
+        {
+            Assert.Throws<ArgumentOutOfRangeException>(() => new TodoItem(id,"Учебна задача","", DateTime.Today));
+        }
+
+        [Test]
+        public void Completed_WhenActive_MarksAsCompleted()
+        {
+            todo.Completed();
+            Assert.That(todo.IsCompleted, Is.True);
+
+        }
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
 
 
     }
+
 }
