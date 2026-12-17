@@ -39,5 +39,22 @@ namespace ChristmasCard
             player.Stop();
             timer1.Stop();
         }
+
+        int speed = 10;
+        int speed1 = -10;
+        private void timer1_Tick(object sender, EventArgs e)
+        {
+            button1.Left += speed;
+            if (button1.Right >= ClientSize.Width || button1.Left <= 0)
+            {
+                speed = -speed;
+            }
+
+            button2.Left += speed1;
+            if (button2.Right>= ClientSize.Width || button2.Left <= 0)
+            {
+                speed1 = -speed1;
+            }
+        }
     }
 }
